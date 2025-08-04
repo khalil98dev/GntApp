@@ -1,0 +1,17 @@
+D:\khalil Apps\GntCore\DAL_Core\BL_Core\bin\Debug\net8.0\BL_Core.deps.json
+D:\khalil Apps\GntCore\DAL_Core\BL_Core\bin\Debug\net8.0\BL_Core.dll
+D:\khalil Apps\GntCore\DAL_Core\BL_Core\bin\Debug\net8.0\BL_Core.pdb
+D:\khalil Apps\GntCore\DAL_Core\BL_Core\bin\Debug\net8.0\DAL_Core.dll
+D:\khalil Apps\GntCore\DAL_Core\BL_Core\bin\Debug\net8.0\DTO's.dll
+D:\khalil Apps\GntCore\DAL_Core\BL_Core\bin\Debug\net8.0\DAL_Core.pdb
+D:\khalil Apps\GntCore\DAL_Core\BL_Core\bin\Debug\net8.0\DTO's.pdb
+D:\khalil Apps\GntCore\DAL_Core\BL_Core\obj\Debug\net8.0\BL_Core.csproj.AssemblyReference.cache
+D:\khalil Apps\GntCore\DAL_Core\BL_Core\obj\Debug\net8.0\BL_Core.GeneratedMSBuildEditorConfig.editorconfig
+D:\khalil Apps\GntCore\DAL_Core\BL_Core\obj\Debug\net8.0\BL_Core.AssemblyInfoInputs.cache
+D:\khalil Apps\GntCore\DAL_Core\BL_Core\obj\Debug\net8.0\BL_Core.AssemblyInfo.cs
+D:\khalil Apps\GntCore\DAL_Core\BL_Core\obj\Debug\net8.0\BL_Core.csproj.CoreCompileInputs.cache
+D:\khalil Apps\GntCore\DAL_Core\BL_Core\obj\Debug\net8.0\BL_Core.csproj.Up2Date
+D:\khalil Apps\GntCore\DAL_Core\BL_Core\obj\Debug\net8.0\BL_Core.dll
+D:\khalil Apps\GntCore\DAL_Core\BL_Core\obj\Debug\net8.0\refint\BL_Core.dll
+D:\khalil Apps\GntCore\DAL_Core\BL_Core\obj\Debug\net8.0\BL_Core.pdb
+D:\khalil Apps\GntCore\DAL_Core\BL_Core\obj\Debug\net8.0\ref\BL_Core.dll

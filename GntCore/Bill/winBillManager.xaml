@@ -1,0 +1,451 @@
+﻿<Window x:Class="GntCore.Bill.winBillManager"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Gestion des Factures" Height="800" Width="1200"
+        MinHeight="600" MinWidth="900"
+        WindowStartupLocation="CenterScreen"
+        Background="#F8F9FA"
+        WindowState="Maximized"
+        >
+
+    <Window.Resources>
+        <!-- Modern Button Style -->
+        <Style x:Key="ModernButton" TargetType="Button">
+            <Setter Property="Background" Value="#007ACC"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="5"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                BorderBrush="{TemplateBinding BorderBrush}">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                            VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#005A9E"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#004578"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Success Button Style -->
+        <Style x:Key="SuccessButton" TargetType="Button" BasedOn="{StaticResource ModernButton}">
+            <Setter Property="Background" Value="#28A745"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#218838"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="#1E7E34"/>
+                </Trigger>
+
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Background" Value="#A8D5B5"/>
+                    <!-- Muted Green -->
+                    <Setter Property="Foreground" Value="#E9F5EC"/>
+                    <!-- Light Text -->
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Danger Button Style -->
+        <Style x:Key="DangerButton" TargetType="Button" BasedOn="{StaticResource ModernButton}">
+            <Setter Property="Background" Value="#DC3545"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#C82333"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="#BD2130"/>
+                </Trigger>
+                
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Background" Value="#E0AEB1"/>
+                    <!-- Light Desaturated Red -->
+                    <Setter Property="Foreground" Value="#F5D7DA"/>
+                    <!-- Light Pink Text -->
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        
+        <!-- Card Style -->
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#E9ECEF"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect ShadowDepth="2" BlurRadius="8" Color="#40000000" Opacity="0.1"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Modern TextBox Style -->
+        <Style x:Key="ModernTextBox" TargetType="TextBox">
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="BorderBrush" Value="#CED4DA"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="4">
+                            <ScrollViewer x:Name="PART_ContentHost" 
+                                        Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsFocused" Value="True">
+                                <Setter Property="BorderBrush" Value="#007ACC"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Progress Bar Style -->
+        <Style x:Key="ModernProgressBar" TargetType="ProgressBar">
+            <Setter Property="Height" Value="20"/>
+            <Setter Property="Background" Value="#E9ECEF"/>
+            <Setter Property="Foreground" Value="#007ACC"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ProgressBar">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="10">
+                            <Grid>
+                                <Border Name="PART_Track" />
+                                <Border Name="PART_Indicator" 
+                                        Background="{TemplateBinding Foreground}"
+                                        HorizontalAlignment="Left"
+                                        CornerRadius="10"/>
+                            </Grid>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Bill Header Section -->
+        <Border Grid.Row="0" Style="{StaticResource Card}" Margin="0,0,0,20" Padding="25">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="20"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Header Title -->
+                <TextBlock Grid.Row="0" Text="Informations de la Facture" 
+                          FontSize="20" FontWeight="Bold" 
+                          Foreground="#343A40" Margin="0,0,0,15"/>
+
+                <!-- Bill Information Grid -->
+                <Grid Grid.Row="2">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="20"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="20"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="15"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="15"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Row 1 -->
+                    <StackPanel Grid.Row="0" Grid.Column="0">
+                        <TextBlock Text="ID Facture" FontWeight="SemiBold" Foreground="#6C757D" FontSize="12"/>
+                        <TextBox x:Name="txtBillID" Style="{StaticResource ModernTextBox}"
+                                 IsReadOnly="True" Background="#F8F9FA" Text="{Binding BillID}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="0" Grid.Column="2">
+                        <TextBlock Text="Date Facture" FontWeight="SemiBold" Foreground="#6C757D" FontSize="12" />
+                        <DatePicker x:Name="dpBillDate" Height="35" FontSize="14" Text="{Binding BillDate}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="0" Grid.Column="4">
+                        <TextBlock Text="Type Facture" FontWeight="SemiBold" Foreground="#6C757D" FontSize="12"/>
+                        <TextBox x:Name="cbBillType" Height="35" FontSize="14" Text="{Binding BillType}"/>
+                    </StackPanel>
+
+                    <!-- Row 2 -->
+                    <StackPanel Grid.Row="2" Grid.Column="0">
+                        <TextBlock Text="Nom Client" FontWeight="SemiBold" Foreground="#6C757D" FontSize="12"/>
+                        <TextBox x:Name="txtClientName" Style="{StaticResource ModernTextBox}" Text="{Binding ClientName,Mode=OneWay}"
+                                 >
+
+                        </TextBox>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="2" Grid.Column="2">
+                        <TextBlock Text="Nom Délégué" FontWeight="SemiBold" Foreground="#6C757D" FontSize="12"/>
+                        <TextBox x:Name="txtDelegateName" Style="{StaticResource ModernTextBox}" Text="{Binding DelegateName,Mode=OneWay}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="2" Grid.Column="4">
+                        <TextBlock Text="Montant Total" FontWeight="SemiBold" Foreground="#6C757D" FontSize="12"/>
+                        <TextBox x:Name="txtTotalAmount" Style="{StaticResource ModernTextBox}" IsReadOnly="True" 
+                                 Background="#F8F9FA" Text="{Binding TotalAmmount}"/>
+                    </StackPanel>
+
+                    <!-- Row 3 -->
+                    <StackPanel Grid.Row="4" Grid.Column="0">
+                        <TextBlock Text="Montant Payé" FontWeight="SemiBold" Foreground="#6C757D" FontSize="12"/>
+                        <TextBox x:Name="txtPaidAmount" Style="{StaticResource ModernTextBox}" Text="{Binding PaidAmmount}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="4" Grid.Column="2">
+                        <TextBlock Text="Reste à Payer" FontWeight="SemiBold" Foreground="#6C757D" FontSize="12"/>
+                        <TextBox x:Name="txtRestAmount" Style="{StaticResource ModernTextBox}" 
+                                 IsReadOnly="True" Background="#F8F9FA" Text="{Binding RestAmmount}"/>
+                    </StackPanel>
+
+                    <StackPanel Grid.Row="4" Grid.Column="4">
+                        <TextBlock Text="Progression Paiement" FontWeight="SemiBold" Foreground="#6C757D" FontSize="12"/>
+                        <Grid>
+                            <ProgressBar x:Name="pbPaymentProgress" Style="{StaticResource ModernProgressBar}" Value="0" Maximum="100"/>
+                            <TextBlock x:Name="txtPaymentProgress" Text="0%" HorizontalAlignment="Center" VerticalAlignment="Center" 
+                                     FontWeight="SemiBold" FontSize="11" Foreground="White"/>
+                        </Grid>
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </Border>
+
+        <!-- Articles Section -->
+        <Border Grid.Row="1" Style="{StaticResource Card}" Padding="25">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="15"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="10"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Articles Header -->
+                <Grid Grid.Row="0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Column="0" Text="Articles de la Facture" 
+                              FontSize="18" FontWeight="Bold" 
+                              Foreground="#343A40"/>
+
+                    <Button Grid.Column="1" x:Name="btnAddArticle" 
+                           Style="{StaticResource SuccessButton}"
+                           Content="+ Ajouter Article"
+                           Click="btnAddArticle_Click"/>
+                </Grid>
+
+                <!-- Search Bar -->
+                <Grid Grid.Row="2">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="10"/>
+                        <ColumnDefinition Width="300"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Column="0" Text="Rechercher:" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                    <TextBox Grid.Column="2" x:Name="txtSearchArticle" Style="{StaticResource ModernTextBox}" 
+                           />
+                </Grid>
+
+                <!-- DataGrid -->
+                <DataGrid Grid.Row="4" x:Name="dgArticles" 
+                         AutoGenerateColumns="False"
+                         CanUserAddRows="false"
+                         CanUserDeleteRows="True"
+                         CanUserResizeColumns="True"
+                         GridLinesVisibility="Horizontal"
+                         HeadersVisibility="Column"
+                         Background="White"
+                         BorderThickness="0"
+                         FontSize="13"
+                         RowHeight="40">
+
+                    <DataGrid.ColumnHeaderStyle>
+                        <Style TargetType="DataGridColumnHeader">
+                            <Setter Property="Background" Value="#F8F9FA"/>
+                            <Setter Property="Foreground" Value="#495057"/>
+                            <Setter Property="FontWeight" Value="SemiBold"/>
+                            <Setter Property="Padding" Value="12,10"/>
+                            <Setter Property="BorderBrush" Value="#DEE2E6"/>
+                            <Setter Property="BorderThickness" Value="0,0,1,1"/>
+                        </Style>
+                    </DataGrid.ColumnHeaderStyle>
+
+                    <DataGrid.RowStyle>
+                        <Style TargetType="DataGridRow">
+                            <Setter Property="Background" Value="White"/>
+                            <Style.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter Property="Background" Value="#F8F9FA"/>
+                                </Trigger>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter Property="Background" Value="#E3F2FD"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DataGrid.RowStyle>
+
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Code Article" Binding="{Binding ArticleCode}" Width="120" IsReadOnly="True">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Padding" Value="12,0"/>
+                                    <Setter Property="VerticalAlignment" Value="Center"/>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="Nom Article" Binding="{Binding ArticleName}" Width="400" IsReadOnly="True">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Padding" Value="12,0"/>
+                                    <Setter Property="VerticalAlignment" Value="Center"/>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="Famille" Binding="{Binding FamilyName}" Width="150" IsReadOnly="True">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Padding" Value="12,0"/>
+                                    <Setter Property="VerticalAlignment" Value="Center"/>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="Prix Unitaire" Binding="{Binding UnitPrice, StringFormat='{}{0:N2} DZD'}" Width="120">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Padding" Value="12,0"/>
+                                    <Setter Property="VerticalAlignment" Value="Center"/>
+                                    <Setter Property="TextAlignment" Value="Right"/>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="Quantité" Binding="{Binding Quantity}" Width="100">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Padding" Value="12,0"/>
+                                    <Setter Property="VerticalAlignment" Value="Center"/>
+                                    <Setter Property="TextAlignment" Value="Center"/>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTextColumn Header="Total TTC" Binding="{Binding TTC, StringFormat='{}{0:N2} DZD'}" Width="120" IsReadOnly="True">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Padding" Value="12,0"/>
+                                    <Setter Property="VerticalAlignment" Value="Center"/>
+                                    <Setter Property="TextAlignment" Value="Right"/>
+                                    <Setter Property="FontWeight" Value="SemiBold"/>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <DataGridTemplateColumn Header="Actions" Width="100">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Button Content="🗑️" 
+                                           Style="{StaticResource DangerButton}"
+                                           Width="30" Height="25"
+                                           Click="btnDeleteArticle_Click"
+                                           ToolTip="Supprimer l'article"
+                                           CommandParameter="{Binding}"
+                                            />
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Border>
+
+        <!-- Total Section -->
+        <Border Grid.Row="2" Style="{StaticResource Card}" Margin="0,20,0,15" Padding="25">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0" Text="Total de la Facture:" 
+                          FontSize="18" FontWeight="Bold" 
+                          Foreground="#343A40" VerticalAlignment="Center"/>
+
+                <TextBlock Grid.Column="1" x:Name="txtBillTotal" Text="0.00 DA" 
+                          FontSize="24" FontWeight="Bold" 
+                          Foreground="#007ACC" VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+
+        <!-- Action Buttons -->
+        <Grid Grid.Row="3">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="15"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button Grid.Column="1" x:Name="btnCancel" 
+                        Style="{StaticResource DangerButton}"
+                        Content="X Cancell"
+                        FontSize="18"
+                        Padding="25,12"
+                        Click="btnCancel_Click" 
+                        Grid.ColumnSpan="2" Height="35" Width="250" Margin="15,0,0,0" VerticalAlignment="Top"/>
+                <Button Grid.Column="1" x:Name="btnConfirmBill" 
+                        Style="{StaticResource SuccessButton}"
+                        Content="✓ Confirmer la Facture"
+                        FontSize="18"
+                        Padding="25,12"
+                        Click="btnConfirmBill_Click" 
+                        Grid.ColumnSpan="2" Height="35" Width="250"  Margin="15,0,0,0" VerticalAlignment="Top"/>
+            </StackPanel>
+           
+        </Grid>
+    </Grid>
+</Window>

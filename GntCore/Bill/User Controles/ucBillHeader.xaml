@@ -1,0 +1,126 @@
+﻿<UserControl x:Class="GntCore.Bill.User_Controles.ucBillHeader"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             mc:Ignorable="d" 
+             d:DesignHeight="350" d:DesignWidth="800">
+
+    <UserControl.Resources>
+        <Style x:Key="HeaderStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="Foreground" Value="#2C3E50"/>
+            <Setter Property="Margin" Value="0,0,10,5"/>
+        </Style>
+
+        <Style x:Key="ValueStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Foreground" Value="#34495E"/>
+            <Setter Property="Margin" Value="0,0,0,5"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+
+        <Style x:Key="StatusStyle" TargetType="Border">
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+        </Style>
+
+        <Style x:Key="AmountStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0,0,0,5"/>
+        </Style>
+    </UserControl.Resources>
+
+    <Border Background="White" BorderBrush="#BDC3C7" BorderThickness="1" CornerRadius="8" Padding="20">
+        <Border.Effect>
+            <DropShadowEffect Color="Gray" Direction="315" ShadowDepth="2" Opacity="0.3" BlurRadius="5"/>
+        </Border.Effect>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Title Section -->
+            <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,15">
+                <TextBlock Text="Bill Information" FontSize="18" FontWeight="Bold" Foreground="#2C3E50"/>
+                <Border x:Name="StatusBorder" Style="{StaticResource StatusStyle}" Margin="20,0,0,0">
+                    <TextBlock x:Name="StatusText" Text="{Binding Status}" FontSize="12" FontWeight="Bold"/>
+                </Border>
+            </StackPanel>
+
+            <!-- Main Information Grid -->
+            <Grid Grid.Row="1" Margin="0,0,0,15">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Column 1 -->
+                <StackPanel Grid.Column="0" Margin="0,0,20,0">
+                    <TextBlock Text="Bill ID:" Style="{StaticResource HeaderStyle}"/>
+                    <TextBlock x:Name="BillIdText" Text="{Binding BillID}" Style="{StaticResource ValueStyle}"/>
+
+                    <TextBlock Text="Bill Date:" Style="{StaticResource HeaderStyle}" Margin="0,10,10,5"/>
+                    <TextBlock x:Name="BillDateText" Text="{Binding BillDate, StringFormat='{}{0:dd/MM/yyyy}'}" Style="{StaticResource ValueStyle}"/>
+
+                    <TextBlock Text="Bill Type:" Style="{StaticResource HeaderStyle}" Margin="0,10,10,5"/>
+                    <TextBlock x:Name="BillTypeText" Text="{Binding BillType}" Style="{StaticResource ValueStyle}"/>
+                </StackPanel>
+
+                <!-- Column 2 -->
+                <StackPanel Grid.Column="1" Margin="0,0,20,0">
+                    <TextBlock Text="Client Name:" Style="{StaticResource HeaderStyle}"/>
+                    <TextBlock x:Name="ClientNameText" Text="{Binding ClientName}" Style="{StaticResource ValueStyle}"/>
+
+                    <TextBlock Text="Delegate Name:" Style="{StaticResource HeaderStyle}" Margin="0,10,10,5"/>
+                    <TextBlock x:Name="DelegateNameText" Text="{Binding DelegateName}" Style="{StaticResource ValueStyle}"/>
+                </StackPanel>
+
+                <!-- Column 3 - Amounts -->
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="Total Amount:" Style="{StaticResource HeaderStyle}"/>
+                    <TextBlock x:Name="TotalAmountText" Text="{Binding TotalAmmount, StringFormat='C'}" 
+                               Style="{StaticResource AmountStyle}" Foreground="#27AE60"/>
+
+                    <TextBlock Text="Paid Amount:" Style="{StaticResource HeaderStyle}" Margin="0,10,10,5"/>
+                    <TextBlock x:Name="PaidAmountText" Text="{Binding PaidAmmount, StringFormat='C'}" 
+                               Style="{StaticResource AmountStyle}" Foreground="#3498DB"/>
+
+                    <TextBlock Text="Rest Amount:" Style="{StaticResource HeaderStyle}" Margin="0,10,10,5"/>
+                    <TextBlock x:Name="RestAmountText" Text="{Binding RestAmmount, StringFormat='C'}" 
+                               Style="{StaticResource AmountStyle}" Foreground="#E74C3C"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- Progress Bar for Payment -->
+            <StackPanel Grid.Row="2" Margin="0,0,0,15">
+                <TextBlock Text="Payment Progress:" Style="{StaticResource HeaderStyle}"/>
+                <ProgressBar x:Name="PaymentProgress" Height="8" Background="#ECF0F1" 
+                           Foreground="#3498DB" BorderThickness="0"/>
+                <TextBlock x:Name="ProgressText" FontSize="11" Foreground="#7F8C8D" 
+                         HorizontalAlignment="Right" Margin="0,2,0,0"/>
+            </StackPanel>
+
+            <!-- Notes Section -->
+            <StackPanel Grid.Row="3">
+                <TextBlock Text="Notes:" Style="{StaticResource HeaderStyle}"/>
+                <Border Background="#F8F9FA" BorderBrush="#E9ECEF" BorderThickness="1" 
+                        CornerRadius="4" Padding="10" MinHeight="60">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="80">
+                        <TextBlock x:Name="NotesText" Text="{Binding Notes}" 
+                                   Style="{StaticResource ValueStyle}" 
+                                   TextWrapping="Wrap" Margin="0"/>
+                    </ScrollViewer>
+                </Border>
+            </StackPanel>
+        </Grid>
+    </Border>
+</UserControl>

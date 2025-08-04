@@ -1,0 +1,329 @@
+﻿<Window x:Class="GntCore.Transfert.winTransfertArticles"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Transfert Articles" Height="700" Width="1200"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F7FA">
+
+    <Window.Resources>
+        <!-- Modern Button Style -->
+        <Style x:Key="ModernButton" TargetType="Button">
+            <Setter Property="Background" Value="#4A90E2"/>
+            <Setter Property="Foreground" Value="White"/>
+            
+            <Setter Property="Padding" Value="15,8"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="6" 
+                                BorderThickness="0">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                            VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#357ABD"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#2E5F8F"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Delete Button Style -->
+        <Style x:Key="DeleteButton" TargetType="Button">
+            <Setter Property="Background" Value="#E74C3C"/>
+            <Setter Property="Foreground" Value="White"/>
+           
+            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="4" 
+                                BorderThickness="0">
+                            <ContentPresenter HorizontalAlignment="Center" 
+                                            VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#C0392B"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- DataGrid Style -->
+        <Style TargetType="DataGrid">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#E1E8ED"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="#F1F1F1"/>
+            <Setter Property="RowHeight" Value="40"/>
+            <Setter Property="CanUserAddRows" Value="False"/>
+            <Setter Property="CanUserDeleteRows" Value="False"/>
+            <Setter Property="SelectionMode" Value="Single"/>
+            <Setter Property="AlternationCount" Value="2"/>
+        </Style>
+
+        <!-- DataGrid Row Style -->
+        <Style TargetType="DataGridRow">
+            <Setter Property="Background" Value="White"/>
+            <Style.Triggers>
+                <Trigger Property="ItemsControl.AlternationIndex" Value="1">
+                    <Setter Property="Background" Value="#F9F9F9"/>
+                </Trigger>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#E8F4FD"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- DataGrid Header Style -->
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#34495E"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        </Style>
+
+        <!-- TextBox Style -->
+        <Style TargetType="TextBox">
+            <Setter Property="Padding" Value="8,6"/>
+            <Setter Property="BorderBrush" Value="#BDC3C7"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Background" Value="White"/>
+            <Style.Triggers>
+                <Trigger Property="IsFocused" Value="True">
+                    <Setter Property="BorderBrush" Value="#4A90E2"/>
+                    <Setter Property="BorderThickness" Value="2"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="200"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#2C3E50" Padding="20,15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="📦" FontSize="24" Margin="0,0,10,0"/>
+                    <TextBlock Text="Transfert Articles" 
+                               FontSize="24" 
+                               FontWeight="Bold" 
+                               Foreground="White"/>
+                </StackPanel>
+
+                <TextBlock Grid.Column="1" 
+                           Text="{Binding ArticlesCount, StringFormat='Total Articles: {0}'}" 
+                           FontSize="14" 
+                           Foreground="#BDC3C7" 
+                           VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+
+        <!-- Drag Drop Area -->
+        <Border Grid.Row="1" 
+                Margin="20,20,20,10" 
+                Background="White" 
+                BorderBrush="#4A90E2" 
+                BorderThickness="2" 
+                
+                CornerRadius="8"
+                AllowDrop="True"
+                Drop="DropArea_Drop"
+                DragEnter="DropArea_DragEnter"
+                DragLeave="DropArea_DragLeave">
+            <Grid>
+                <StackPanel HorizontalAlignment="Center" 
+                            VerticalAlignment="Center" 
+                            Opacity="0.7">
+                    <TextBlock Text="📄" FontSize="48" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+                    <TextBlock Text="Glissez-déposez votre fichier Excel ici" 
+                               FontSize="18" 
+                               FontWeight="SemiBold" 
+                               HorizontalAlignment="Center" 
+                               Foreground="#7F8C8D"/>
+                    <TextBlock Text="ou cliquez pour parcourir" 
+                               FontSize="14" 
+                               HorizontalAlignment="Center" 
+                               Foreground="#95A5A6" 
+                               Margin="0,5,0,0"/>
+                </StackPanel>
+
+                <Button x:Name="BrowseButton" 
+                        Content="Parcourir" 
+                        Style="{StaticResource ModernButton}"
+                        HorizontalAlignment="Center" 
+                        VerticalAlignment="Bottom" 
+                        Margin="0,0,0,20"
+                        Click="BrowseButton_Click"/>
+            </Grid>
+        </Border>
+       
+      
+        <!-- File Info -->
+        <Border Grid.Row="2" 
+                Margin="20,0,20,10" 
+                Background="#E8F8F5" 
+                BorderBrush="#1ABC9C" 
+                BorderThickness="1" 
+                CornerRadius="4" 
+                Padding="15,10"
+                Visibility="{Binding FileInfoVisibility}">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="📎" FontSize="16" Margin="0,0,10,0"/>
+                <TextBlock Text="{Binding FileName}" 
+                           FontWeight="SemiBold" 
+                           Foreground="#27AE60"/>
+                <TextBlock Text="{Binding RecordsCount, StringFormat=' - {0} enregistrements trouvés'}" 
+                           Foreground="#7F8C8D" 
+                           Margin="10,0,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <Button Content="+ Add Articles" Grid.Row="2" HorizontalAlignment="Right" 
+                Style="{StaticResource ModernButton}"
+                Click="btnAddArticles_Click"
+                Margin="15 0 25 0"
+                Height="45"
+                Width="150"
+                x:Name="btnAddArticles"
+        />
+        <!-- DataGrid -->
+        <Border Grid.Row="3" 
+                Margin="20,0,20,10" 
+                Background="White" 
+                BorderBrush="#E1E8ED" 
+                BorderThickness="1" 
+                CornerRadius="6">
+            <DataGrid x:Name="ArticlesDataGrid" 
+                      ItemsSource="{Binding Articles}"
+                      AutoGenerateColumns="False"
+                      CanUserResizeColumns="True"
+                      CanUserReorderColumns="False"
+                      CanUserSortColumns="True">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Code Article" 
+                                        Binding="{Binding ArticleCode}" 
+                                        Width="120" 
+                                        IsReadOnly="True"/>
+
+                    <DataGridTextColumn Header="Désignation" 
+                                        Binding="{Binding Name}" 
+                                        Width="250" 
+                                        IsReadOnly="True"/>
+
+                    <DataGridTextColumn Header="Famille" 
+                                        Binding="{Binding FamilyName}" 
+                                        Width="150" 
+                                        IsReadOnly="True"/>
+
+                    <DataGridTextColumn Header="Quantité" 
+                                        Binding="{Binding Quantity}" 
+                                        Width="100">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="HorizontalAlignment" Value="Center"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                        <DataGridTextColumn.EditingElementStyle>
+                            <Style TargetType="TextBox">
+                                <Setter Property="HorizontalAlignment" Value="Stretch"/>
+                                <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                            </Style>
+                        </DataGridTextColumn.EditingElementStyle>
+                    </DataGridTextColumn>
+
+                    <DataGridTextColumn Header="Prix Unitaire" 
+                                        Binding="{Binding UnitPrice, StringFormat='{}{0:N2} DZD'}" 
+                                        Width="120" 
+                                        IsReadOnly="True">
+                        <DataGridTextColumn.ElementStyle>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="HorizontalAlignment" Value="Right"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                                <Setter Property="Foreground" Value="#27AE60"/>
+                            </Style>
+                        </DataGridTextColumn.ElementStyle>
+                    </DataGridTextColumn>
+
+                    <DataGridTemplateColumn Header="Actions" Width="80">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button Content="🗑️" 
+                                        Style="{StaticResource DeleteButton}"
+                                        Click="DeleteButton_Click"
+                                        CommandParameter="{Binding}"
+                                        ToolTip="Supprimer cet article"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <!-- Footer -->
+        <Border Grid.Row="4" 
+                Background="#34495E" 
+                Padding="20,15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="💡" FontSize="16" Margin="0,0,10,0"/>
+                    <TextBlock Text="Conseil: Vous pouvez modifier les quantités directement dans le tableau" 
+                               FontSize="12" 
+                               Foreground="#BDC3C7"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" >
+                    <Button Content="Effacer Tout" 
+                            Style="{StaticResource DeleteButton}"
+                            Click="ClearAllButton_Click" 
+                            Margin="15 0 0 0"
+                            Height="45"
+                            Width="150"
+                            />
+                    <Button Content="Traiter le Transfert" 
+                            Style="{StaticResource ModernButton}"
+                            Click="ProcessTransferButton_Click"
+                            Margin="15 0 0 0"
+                            Height="45"
+                            Width="150"
+                            />
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

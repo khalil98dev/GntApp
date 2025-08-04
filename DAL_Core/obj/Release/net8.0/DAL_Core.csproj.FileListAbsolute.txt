@@ -1,0 +1,15 @@
+D:\khalil Apps\GntCore\DAL_Core\DAL_Core\bin\Release\net8.0\DAL_Core.deps.json
+D:\khalil Apps\GntCore\DAL_Core\DAL_Core\bin\Release\net8.0\DAL_Core.dll
+D:\khalil Apps\GntCore\DAL_Core\DAL_Core\bin\Release\net8.0\DAL_Core.pdb
+D:\khalil Apps\GntCore\DAL_Core\DAL_Core\bin\Release\net8.0\DTO's.dll
+D:\khalil Apps\GntCore\DAL_Core\DAL_Core\bin\Release\net8.0\DTO's.pdb
+D:\khalil Apps\GntCore\DAL_Core\DAL_Core\obj\Release\net8.0\DAL_Core.csproj.AssemblyReference.cache
+D:\khalil Apps\GntCore\DAL_Core\DAL_Core\obj\Release\net8.0\DAL_Core.GeneratedMSBuildEditorConfig.editorconfig
+D:\khalil Apps\GntCore\DAL_Core\DAL_Core\obj\Release\net8.0\DAL_Core.AssemblyInfoInputs.cache
+D:\khalil Apps\GntCore\DAL_Core\DAL_Core\obj\Release\net8.0\DAL_Core.AssemblyInfo.cs
+D:\khalil Apps\GntCore\DAL_Core\DAL_Core\obj\Release\net8.0\DAL_Core.csproj.CoreCompileInputs.cache
+D:\khalil Apps\GntCore\DAL_Core\DAL_Core\obj\Release\net8.0\DAL_Core.csproj.Up2Date
+D:\khalil Apps\GntCore\DAL_Core\DAL_Core\obj\Release\net8.0\DAL_Core.dll
+D:\khalil Apps\GntCore\DAL_Core\DAL_Core\obj\Release\net8.0\refint\DAL_Core.dll
+D:\khalil Apps\GntCore\DAL_Core\DAL_Core\obj\Release\net8.0\DAL_Core.pdb
+D:\khalil Apps\GntCore\DAL_Core\DAL_Core\obj\Release\net8.0\ref\DAL_Core.dll

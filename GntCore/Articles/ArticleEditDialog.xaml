@@ -1,0 +1,90 @@
+﻿<Window x:Class="GntCore.Articles.ArticleEditDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        Title="Edit Article"
+        Width="500" Height="600"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Style="{DynamicResource MaterialDesignWindow}">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <TextBlock Grid.Row="0" 
+                  Text="Article Details"
+                  Style="{DynamicResource MaterialDesignHeadline5TextBlock}"
+                  Margin="0,0,0,20"/>
+
+        <!-- Form -->
+        <ScrollViewer Grid.Row="1">
+            <StackPanel>
+                <!-- Family Name -->
+                <TextBox x:Name="FamilyNameTextBox"
+                        materialDesign:HintAssist.Hint="Family Name"
+                        Style="{DynamicResource MaterialDesignOutlinedTextBox}"
+                        Margin="0,0,0,16"/>
+
+                <!-- Article Name -->
+                <TextBox x:Name="ArticleNameTextBox"
+                        materialDesign:HintAssist.Hint="Article Name"
+                        Style="{DynamicResource MaterialDesignOutlinedTextBox}"
+                        Margin="0,0,0,16"/>
+
+                <!-- Article Code -->
+                <TextBox x:Name="ArticleCodeTextBox"
+                        materialDesign:HintAssist.Hint="Article Code"
+                        Style="{DynamicResource MaterialDesignOutlinedTextBox}"
+                        Margin="0,0,0,16"/>
+
+                <!-- Description -->
+                <TextBox x:Name="DescriptionTextBox"
+                        materialDesign:HintAssist.Hint="Description"
+                        Style="{DynamicResource MaterialDesignOutlinedTextBox}"
+                        MinLines="3"
+                        MaxLines="5"
+                        TextWrapping="Wrap"
+                        VerticalScrollBarVisibility="Auto"
+                        Margin="0,0,0,16"/>
+
+                <!-- Price -->
+                <TextBox x:Name="PriceTextBox"
+                        materialDesign:HintAssist.Hint="Price"
+                        materialDesign:TextFieldAssist.PrefixText="$"
+                        Style="{DynamicResource MaterialDesignOutlinedTextBox}"
+                        Margin="0,0,0,16"/>
+
+                <!-- Quantity -->
+                <TextBox x:Name="QuantityTextBox"
+                        materialDesign:HintAssist.Hint="Quantity"
+                        Style="{DynamicResource MaterialDesignOutlinedTextBox}"
+                        Margin="0,0,0,16"/>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Buttons -->
+        <Grid Grid.Row="2" Margin="0,20,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <Button Grid.Column="1"
+                   Content="CANCEL"
+                   Style="{DynamicResource MaterialDesignOutlinedButton}"
+                   Margin="0,0,16,0"
+                   Click="CancelButton_Click"/>
+
+            <Button Grid.Column="2"
+                   Content="SAVE"
+                   Style="{DynamicResource MaterialDesignRaisedButton}"
+                   Click="SaveButton_Click"/>
+        </Grid>
+    </Grid>
+</Window>

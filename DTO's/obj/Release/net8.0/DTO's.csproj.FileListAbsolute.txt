@@ -1,0 +1,12 @@
+D:\khalil Apps\GntCore\DAL_Core\DTO's\bin\Release\net8.0\DTO's.deps.json
+D:\khalil Apps\GntCore\DAL_Core\DTO's\bin\Release\net8.0\DTO's.dll
+D:\khalil Apps\GntCore\DAL_Core\DTO's\bin\Release\net8.0\DTO's.pdb
+D:\khalil Apps\GntCore\DAL_Core\DTO's\obj\Release\net8.0\DTO's.csproj.AssemblyReference.cache
+D:\khalil Apps\GntCore\DAL_Core\DTO's\obj\Release\net8.0\DTO's.GeneratedMSBuildEditorConfig.editorconfig
+D:\khalil Apps\GntCore\DAL_Core\DTO's\obj\Release\net8.0\DTO's.AssemblyInfoInputs.cache
+D:\khalil Apps\GntCore\DAL_Core\DTO's\obj\Release\net8.0\DTO's.AssemblyInfo.cs
+D:\khalil Apps\GntCore\DAL_Core\DTO's\obj\Release\net8.0\DTO's.csproj.CoreCompileInputs.cache
+D:\khalil Apps\GntCore\DAL_Core\DTO's\obj\Release\net8.0\DTO's.dll
+D:\khalil Apps\GntCore\DAL_Core\DTO's\obj\Release\net8.0\refint\DTO's.dll
+D:\khalil Apps\GntCore\DAL_Core\DTO's\obj\Release\net8.0\DTO's.pdb
+D:\khalil Apps\GntCore\DAL_Core\DTO's\obj\Release\net8.0\ref\DTO's.dll

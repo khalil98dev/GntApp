@@ -1,0 +1,201 @@
+﻿<Window x:Class="GntCore.Articles.winArticles"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Articles Manager" Height="700" Width="900"
+        
+      >
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Title -->
+        <TextBlock Grid.Row="0" Text="Articles Management" 
+                   FontSize="24" FontWeight="Bold" 
+                   HorizontalAlignment="Center" Margin="0,0,0,20"/>
+
+        <!-- Search Section -->
+        <GroupBox Grid.Row="1" Header="Search Articles" Margin="0,0,0,10">
+            <Grid Margin="10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0" Text="Search:" 
+                           VerticalAlignment="Center" Margin="0,0,10,0"/>
+
+                <TextBox Grid.Column="1" x:Name="SearchTextBox" 
+                         Height="30" VerticalContentAlignment="Center"
+                         TextChanged="SearchTextBox_TextChanged"
+                         ToolTip="Search by Article Code, Article Name, or Family"/>
+
+                <Button Grid.Column="2" x:Name="ClearButton" 
+                        Content="Clear" Width="60" Height="30" 
+                        Margin="10,0,0,0" Click="ClearButton_Click"/>
+            </Grid>
+        </GroupBox>
+
+        <!-- Data Grid -->
+        <DataGrid Grid.Row="2" x:Name="ArticlesDataGrid" 
+                  AutoGenerateColumns="False" 
+                  CanUserAddRows="False"
+                  CanUserDeleteRows="False"
+                  IsReadOnly="True"
+                  AlternatingRowBackground="Transparent"
+                  GridLinesVisibility="Horizontal"
+                  HeadersVisibility="Column"
+                  SelectionMode="Extended">
+            <DataGrid.Resources>
+                <!-- Optional: Remove default mouse over highlight -->
+                <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="Transparent"/>
+                <SolidColorBrush x:Key="{x:Static SystemColors.ControlBrushKey}" Color="Transparent"/>
+            </DataGrid.Resources>
+            
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Article Code" 
+                                    Binding="{Binding ArticleCode}" 
+                                    Width="120"/>
+
+                <DataGridTextColumn Header="Article Name" 
+                                    Binding="{Binding ArticleName}" 
+                                    Width="250"/>
+
+                <DataGridTextColumn Header="Article Family" 
+                                    Binding="{Binding FamilyName}" 
+                                    Width="150"/>
+
+                <DataGridTextColumn Header="Price" 
+                                    Binding="{Binding UnitPrice, StringFormat='{}{0:N2} DZD'}" 
+                                    Width="100"/>
+            </DataGrid.Columns>
+            <DataGrid.RowStyle>
+                <Style TargetType="DataGridRow">
+                    <Setter Property="Background" Value="Transparent"/>
+                    <Setter Property="BorderBrush" Value="Transparent"/>
+                    <Setter Property="BorderThickness" Value="0"/>
+                    <Setter Property="Padding" Value="0"/>
+                    <Setter Property="Margin" Value="0"/>
+                    <Setter Property="SnapsToDevicePixels" Value="True"/>
+
+                    <Style.Triggers>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter Property="Background" Value="#FFFDE7"/>
+                            <!-- Persistent yellow highlight -->
+                            <Setter Property="BorderBrush" Value="#FFB300"/>
+                            <Setter Property="BorderThickness" Value="1"/>
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </DataGrid.RowStyle>
+        </DataGrid>
+
+        <!-- Add Button -->
+        <Grid Grid.Row="3" Margin="0,10,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Button Grid.Column="0" x:Name="AddSelectedButton" 
+                    Content="Add Selected Articles" 
+                    Width="250" Height="50" 
+                    HorizontalAlignment="Center"
+                    Background="#4CAF50" 
+                    Foreground="White"
+                    FontWeight="Bold"
+                    IsEnabled="True"
+                    Click="AddSelectedButton_Click"/>
+
+            <Button Grid.Column="1" x:Name="ConfirmSelectionButton" 
+                    Content="Confirm Selection" 
+                    Width="250" Height="50" 
+                    HorizontalAlignment="Center"
+                    Background="#2196F3" 
+                    Foreground="White"
+                    FontWeight="Bold"
+                    IsEnabled="False" Click="ConfirmSelectionButton_Click"/>
+        </Grid>
+
+        <!-- Selected Items Section -->
+        <GroupBox Grid.Row="4" Header="Selected Articles" Margin="0,10,0,10" Height="200">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <ListBox x:Name="SelectedArticlesListBox" 
+                         SelectionMode="Extended"
+                         Background="LightYellow">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            
+                            <Border BorderBrush="LightGray" BorderThickness="0,0,0,1" Padding="5">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="100"/>
+                                        <ColumnDefinition Width="200"/>
+                                        <ColumnDefinition Width="120"/>
+                                        <ColumnDefinition Width="80"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <TextBlock Grid.Column="0" Text="{Binding ArticleCode}" 
+                                               FontWeight="Bold" VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding ArticleName}" 
+                                               VerticalAlignment="Center" Margin="10,0"/>
+                                    <TextBlock Grid.Column="2" Text="{Binding FamilyName}" 
+                                               VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="3" Text="{Binding UnitPrice, StringFormat='{}{0:N2} DZD'}" 
+                                               VerticalAlignment="Center" HorizontalAlignment="Right"/>
+                                    <Button Grid.Column="4" Content="×" 
+                                            Width="25" Height="25" 
+                                            Margin="10,0,0,0" VerticalAlignment="Center"
+                                            Background="#FF5722" Foreground="White" 
+                                            FontWeight="Bold" FontSize="14"
+                                            ToolTip="Remove from selection"
+                                            Tag="{Binding}"
+                                            Click="RemoveFromSelection_Click"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="Background" Value="Transparent"/>
+                            <Setter Property="BorderThickness" Value="0"/>
+                            <Setter Property="Padding" Value="0"/>
+                            <Setter Property="Margin" Value="0"/>
+
+                            <Style.Triggers>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter Property="Background" Value="#FFFDE7"/>
+                                    <!-- Light Yellow Highlight -->
+                                    <Setter Property="BorderBrush" Value="#FFB300"/>
+                                    <!-- Emphasis border -->
+                                    <Setter Property="BorderThickness" Value="1"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                </ListBox>
+            </ScrollViewer>
+        </GroupBox>
+
+        <!-- Status Bar -->
+        <StatusBar Grid.Row="5" Height="25">
+            <StatusBarItem>
+                <TextBlock x:Name="StatusTextBlock" Text="Ready"/>
+            </StatusBarItem>
+            <StatusBarItem HorizontalAlignment="Right">
+                <TextBlock x:Name="CountTextBlock" Text="0 articles"/>
+            </StatusBarItem>
+            <StatusBarItem HorizontalAlignment="Right" Margin="20,0,0,0">
+                <TextBlock x:Name="SelectedCountTextBlock" Text="0 selected" Foreground="Blue"/>
+            </StatusBarItem>
+        </StatusBar>
+    </Grid>
+</Window>

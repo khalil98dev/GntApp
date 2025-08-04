@@ -1,0 +1,20 @@
+﻿GntCore
+1.0.0.0
+
+winexe
+C#
+.cs
+D:\khalil Apps\GntCore\DAL_Core\GntCore\obj\Release\net8.0-windows\
+GntCore
+none
+false
+TRACE;RELEASE;NET;NET8_0;NETCOREAPP;WINDOWS;WINDOWS7_0;NET5_0_OR_GREATER;NET6_0_OR_GREATER;NET7_0_OR_GREATER;NET8_0_OR_GREATER;NETCOREAPP3_0_OR_GREATER;NETCOREAPP3_1_OR_GREATER;WINDOWS7_0_OR_GREATER
+D:\khalil Apps\GntCore\DAL_Core\GntCore\App.xaml
+22229922759
+
+29-523200584
+366-1317662567
+Articles\ArticleEditDialog.xaml;Articles\OrderArticlesUserControl.xaml;Articles\StockBalance.xaml;Articles\User Controles\ConfirmationDialog.xaml;Articles\winArticles.xaml;Bill\User Controles\ucBillHeader.xaml;Bill\winBillManager.xaml;Bill\winConfirmBills.xaml;Clients\ManageClients.xaml;Clients\User Controle\ucClientInformations.xaml;Clients\winAddNewClient.xaml;Clients\winClientInformations.xaml;Delagtes\winManageDelegates.xaml;Global\UserControles\clrTextBox.xaml;MainWindow.xaml;People\UserControles\ucAddPhone.xaml;People\UserControles\ucPersonCard.xaml;People\UserControles\ucSupPhone.xaml;People\winAddUpdatePerson.xaml;People\winPeopleManager.xaml;People\winPersonCard.xaml;Transfert\winTransfertArticles.xaml;
+
+True
+

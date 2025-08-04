@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- https://go.microsoft.com/fwlink/?LinkID=208121. -->
+<Project>
+  <PropertyGroup>
+    <_PublishTargetUrl>D:\khalil Apps\P</_PublishTargetUrl>
+    <History>True|2025-05-08T15:18:23.8255280Z||;</History>
+    <LastFailureDetails />
+  </PropertyGroup>
+  <ItemGroup>
+    <File Include="Controllers/PeopleAPi.cs">
+      <publishTime>05/08/2025 16:46:17</publishTime>
+    </File>
+  </ItemGroup>
+</Project>
